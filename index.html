@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>hand/held</title>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter+Tight:wght@400;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <nav><b>hand<i>/</i>held</b><span>a small archive of things you hold</span><span>(5 objects)</span></nav>
+  <main>
+    <section>
+      <h1><span>What</span> <em>are</em> <span class="tall">you</span> <em class="wide">holding?</em></h1>
+      <p class="intro">Put <mark>five things</mark> on the hand, give each one <mark class="b">a word</mark>, then <mark class="c">shake</mark>.</p>
+      <ol id="index"></ol>
+    </section>
+
+    <div id="stage"></div>
+
+    <aside>
+      <p id="status" aria-live="polite"></p>
+
+      <div id="editor">
+      <fieldset id="panel" disabled>
+        <legend>Edit object <span id="which">—</span></legend>
+        <div class="row" id="edges">
+          <button data-edge="none">none</button>
+          <button data-edge="glow">glow</button>
+          <button data-edge="outline">solid</button>
+          <button data-edge="gradient">gradient</button>
+          <button data-edge="dots">dots</button>
+        </div>
+        <label>colour A <input type="color" id="colorA" value="#7dff4f"></label>
+        <label>colour B <input type="color" id="colorB" value="#3d5bff"></label>
+        <label>thickness <input type="range" id="thick" min="3" max="18" value="8"></label>
+        <label>a word <input type="text" id="word" maxlength="14" placeholder="soft, mine…"></label>
+        <div class="row">
+          <button id="all">use edge on all</button>
+          <button id="replace">replace image</button>
+        </div>
+      </fieldset>
+      </div>
+
+      <div id="mixer" hidden>
+        <div class="row">
+          <button data-layout="scatter">scatter</button>
+          <button data-layout="index">index</button>
+          <button data-layout="map">map</button>
+          <button data-layout="menu">menu</button>
+          <button data-layout="windows">windows</button>
+        </div>
+        <label>title <input type="text" id="title" maxlength="28" placeholder="your own words"></label>
+        <button id="again">shuffle again ↻</button>
+      </div>
+
+      <button id="shake"><span id="shakeLabel">Shake hand →</span></button>
+
+      <button id="export">save image ↓</button>
+    </aside>
+    <input type="file" id="file" accept="image/*" hidden>
+  </main>
+  <script src="https://cdn.jsdelivr.net/npm/p5@1.11.1/lib/p5.min.js"></script>
+  <script src="sketch.js"></script>
+</body>
+</html>
